@@ -1,0 +1,7 @@
+[
+  {"name": "hybrid_rerank",   "overrides": {"retrieval_mode": "hybrid", "use_reranker": true,  "rrf_k": 60}},
+  {"name": "hybrid_norerank", "overrides": {"retrieval_mode": "hybrid", "use_reranker": false, "rrf_k": 60}},
+  {"name": "dense_only",      "overrides": {"retrieval_mode": "dense",  "use_reranker": false}},
+  {"name": "sparse_only",     "overrides": {"retrieval_mode": "sparse", "use_reranker": false}},
+  {"name": "hybrid_rrf30",    "overrides": {"retrieval_mode": "hybrid", "use_reranker": false, "rrf_k": 30}}
+]

@@ -1,0 +1,7 @@
+# One JSON row per line. Blank lines and #-comments are skipped by the loader.
+# See demo/README.md step 3 for field definitions.
+{"id": "q001", "question": "What is the primary conversion output format Docling produces from PDFs?", "answer": "Structured markdown with preserved tables and figure references.", "modality": "text", "gold_ids": ["paper.pdf::text::5"]}
+{"id": "q002", "question": "How many pages per second does Docling process in the parsing benchmark?", "answer": "Approximately 1.5 pages/sec on a single M1 core.", "modality": "table", "gold_ids": ["paper.pdf::table::0"], "numeric": {"value": 1.5, "tol_rel": 0.15, "unit": "pages/sec"}}
+{"id": "q003", "question": "Which language model backbone does the layout model use?", "answer": "A small RT-DETR variant fine-tuned on DocLayNet.", "modality": "text", "gold_ids": ["paper.pdf::text::12"]}
+{"id": "q004", "question": "What does Figure 1 depict in the Docling paper?", "answer": "The end-to-end document conversion pipeline: layout detection, table structure, OCR, and export.", "modality": "figure", "gold_ids": ["paper.pdf::figure::0"]}
+{"id": "q005", "question": "What is the F1 score reported for TableFormer on PubTables-1M?", "answer": "0.93 F1 on complex tables.", "modality": "table", "gold_ids": ["paper.pdf::table::1"], "numeric": {"value": 0.93, "tol_abs": 0.02}}

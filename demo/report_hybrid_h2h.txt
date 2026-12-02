@@ -1,0 +1,7 @@
+gold items: 12   results: 12   joined: 12
+overall recall@k: 0.375
+
+modality      n   recall@k    hit@k   numeric
+---------------------------------------------
+table         5      0.500    1.000     0.000
+text          7      0.286    0.571         -

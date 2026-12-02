@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv*/
+venv/
+
+# macOS
+.DS_Store
+
+# Runtime state (regenerate via `python -m prism.ingest` or docker compose)
+chroma_db/
+figure_crops/
+hf_cache/
+.caption_cache/
+
+# Demo run artifacts (regenerate via demo/README.md walkthrough)
+demo/chroma_db/
+demo/figure_crops/
+demo/*.log
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp

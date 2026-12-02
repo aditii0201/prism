@@ -1,0 +1,35 @@
+# Mirrors .gitignore for docker build context — keeps images small and builds fast.
+.venv*/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Runtime state (mounted as volumes at runtime, not baked into image)
+chroma_db/
+figure_crops/
+hf_cache/
+.caption_cache/
+
+# Demo artifacts (regenerate via demo/README.md walkthrough)
+demo/chroma_db/
+demo/figure_crops/
+demo/*.log
+demo/ablation_results/
+demo/results*.jsonl
+demo/report*.txt
+
+# Git + editor
+.git/
+.gitignore
+.github/
+.vscode/
+.idea/
+*.swp

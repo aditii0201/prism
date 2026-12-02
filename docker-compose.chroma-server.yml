@@ -1,0 +1,29 @@
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: prism-chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /chroma/chroma
+      ANONYMIZED_TELEMETRY: "FALSE"
+      CHROMA_SERVER_HOST: 0.0.0.0
+    volumes:
+      - chroma_server_data:/chroma/chroma
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v2/heartbeat')"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+
+  api:
+    environment:
+      PRISM_CHROMA_MODE: http
+      PRISM_CHROMA_HOST: chroma
+      PRISM_CHROMA_PORT: "8000"
+    depends_on:
+      chroma:
+        condition: service_healthy
+
+volumes:
+  chroma_server_data:

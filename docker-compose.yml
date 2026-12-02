@@ -1,0 +1,51 @@
+services:
+  api:
+    build: .
+    image: prism:latest
+    container_name: prism-api
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      PRISM_PERSIST_DIR: /app/chroma_db
+      PRISM_FIGURE_CROPS_DIR: /app/figure_crops
+      PRISM_GENERATION_BACKEND: ${PRISM_GENERATION_BACKEND:-stub}
+      PRISM_GENERATION_MODEL: ${PRISM_GENERATION_MODEL:-}
+      PRISM_EMBEDDER_MODEL: ${PRISM_EMBEDDER_MODEL:-BAAI/bge-m3}
+      PRISM_RERANKER_MODEL: ${PRISM_RERANKER_MODEL:-BAAI/bge-reranker-v2-m3}
+      HF_HOME: /root/.cache/huggingface
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - chroma_db:/app/chroma_db
+      - figure_crops:/app/figure_crops
+      - hf_cache:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+
+  ui:
+    build: .
+    image: prism:latest
+    container_name: prism-ui
+    depends_on:
+      api:
+        condition: service_healthy
+    command: streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      PRISM_API_URL: http://api:8000
+    volumes:
+      - figure_crops:/app/figure_crops:ro
+
+volumes:
+  chroma_db:
+  figure_crops:
+  hf_cache:

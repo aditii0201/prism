@@ -1,0 +1,87 @@
+[
+  {
+    "config": "hybrid_rerank",
+    "modalities": {
+      "table": {
+        "n": 5,
+        "recall@k": 1.0,
+        "hit@k": 1.0,
+        "numeric": 0.0
+      },
+      "text": {
+        "n": 7,
+        "recall@k": 0.5714285714285714,
+        "hit@k": 0.5714285714285714,
+        "numeric": null
+      }
+    }
+  },
+  {
+    "config": "hybrid_norerank",
+    "modalities": {
+      "table": {
+        "n": 5,
+        "recall@k": 0.4,
+        "hit@k": 0.4,
+        "numeric": 0.0
+      },
+      "text": {
+        "n": 7,
+        "recall@k": 0.5714285714285714,
+        "hit@k": 0.5714285714285714,
+        "numeric": null
+      }
+    }
+  },
+  {
+    "config": "dense_only",
+    "modalities": {
+      "table": {
+        "n": 5,
+        "recall@k": 1.0,
+        "hit@k": 1.0,
+        "numeric": 0.0
+      },
+      "text": {
+        "n": 7,
+        "recall@k": 0.42857142857142855,
+        "hit@k": 0.42857142857142855,
+        "numeric": null
+      }
+    }
+  },
+  {
+    "config": "sparse_only",
+    "modalities": {
+      "table": {
+        "n": 5,
+        "recall@k": 0.4,
+        "hit@k": 0.4,
+        "numeric": 0.0
+      },
+      "text": {
+        "n": 7,
+        "recall@k": 0.2857142857142857,
+        "hit@k": 0.2857142857142857,
+        "numeric": null
+      }
+    }
+  },
+  {
+    "config": "hybrid_rrf30",
+    "modalities": {
+      "table": {
+        "n": 5,
+        "recall@k": 0.4,
+        "hit@k": 0.4,
+        "numeric": 0.0
+      },
+      "text": {
+        "n": 7,
+        "recall@k": 0.5714285714285714,
+        "hit@k": 0.5714285714285714,
+        "numeric": null
+      }
+    }
+  }
+]

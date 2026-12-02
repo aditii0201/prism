@@ -1,0 +1,41 @@
+# --- Parsing (layout-aware; tables + figure crops) ---
+docling>=2.0.0            # DocumentConverter -> DoclingDocument (tables, pictures)
+
+# --- Hybrid retrieval + reranking (one library, both jobs) ---
+FlagEmbedding>=1.3.0      # FlagAutoModel (BGE-M3 dense+sparse), FlagAutoReranker
+transformers>=4.44,<5.0   # FlagEmbedding 1.4 uses tokenizer.prepare_for_model, removed in 5.x
+rank-bm25>=0.2.2          # sparse BM25 leg
+
+# --- Core ---
+numpy>=1.24
+
+# --- Chunking (token-aware; hard-required for determinism across environments) ---
+tiktoken>=0.5.0
+
+# --- Persistent dense store (backs HybridIndex when persist_dir is set) ---
+chromadb>=0.5.0
+
+# --- Serving layer ---
+fastapi>=0.110
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9    # required for FastAPI file uploads on /ingest
+streamlit>=1.30
+requests>=2.31              # UI -> API HTTP calls
+
+# --- Figure captioning VLM (choose one; wire into prism/caption.py) ---
+# transformers>=4.44      # e.g. Qwen2-VL locally
+# or call a hosted vision model via its own SDK
+
+# --- Generation backends (optional; uncomment the one matching PRISM_GENERATION_BACKEND) ---
+# openai>=1.0             # PRISM_GENERATION_BACKEND=openai + PRISM_GENERATION_MODEL=gpt-4o-mini
+# openai>=1.0             # also serves PRISM_GENERATION_BACKEND=grok (xAI is OpenAI-SDK-compatible; set XAI_API_KEY + PRISM_GENERATION_MODEL=grok-4-latest)
+# openai>=1.0             # also serves PRISM_GENERATION_BACKEND=groq (Groq Inc — free tier; set GROQ_API_KEY + PRISM_GENERATION_MODEL=llama-3.3-70b-versatile)
+# anthropic>=0.30         # PRISM_GENERATION_BACKEND=anthropic + PRISM_GENERATION_MODEL=claude-3-5-haiku-latest
+
+# --- Vision-native retrieval (optional; only needed for ColPali A/B) ---
+# colpali-engine>=0.3     # PaliGemma page-image multivectors; pulls ~5GB of weights on first use
+# pypdfium2 is already installed transitively via docling and is required for PDF page rasterisation
+
+# --- Eval harness (optional; only needed for `eval.report --ragas`) ---
+# ragas>=0.2.0,<0.3       # pinned to legacy Dataset API (ground_truth field); collections API is 0.3+
+# datasets>=2.19.0        # RAGAS uses HF Datasets as its row container

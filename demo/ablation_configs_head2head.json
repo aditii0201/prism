@@ -1,0 +1,16 @@
+[
+  {
+    "name": "hybrid_rerank",
+    "retriever": "hybrid",
+    "overrides": {
+      "retrieval_mode": "hybrid",
+      "use_reranker": true,
+      "rrf_k": 60
+    }
+  },
+  {
+    "name": "colpali",
+    "retriever": "colpali",
+    "pdf_paths": ["demo/paper.pdf"]
+  }
+]
